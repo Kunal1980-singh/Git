@@ -52,17 +52,15 @@
         <button id="btn-roster" onclick="switchTab('roster')" class="nav-tab-btn">
           <i class="fa-solid fa-users-viewfinder"></i><span>Student Roster</span>
         </button>
+        <button id="btn-accuracy" onclick="switchTab('accuracy')" class="nav-tab-btn">
+          <i class="fa-solid fa-bullseye"></i><span>Accuracy Rate</span>
+        </button>
         <button id="btn-methodology" onclick="switchTab('methodology')" class="nav-tab-btn">
           <i class="fa-solid fa-book-bookmark"></i><span>Research Report</span>
         </button>
       </nav>
 
-      <!-- Dataset Download Button -->
-      <div class="hidden lg:flex items-center">
-        <button onclick="downloadDataset()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs text-gray-200 border border-white/10 transition-all">
-          <i class="fa-solid fa-download text-indigo-400"></i> Export CSV
-        </button>
-      </div>
+
     </div>
   </header>
 
@@ -503,7 +501,152 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- TAB 5: RESEARCH METHODOLOGY & REPORT -->
+    <!-- TAB 5: ACCURACY RATE (MATPLOTLIB + CHART.JS) -->
+    <!-- ========================================== -->
+    <section id="tab-accuracy" class="hidden space-y-6">
+
+      <!-- Header Banner -->
+      <div class="glass-card flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-gradient-to-r from-purple-950/40 via-gray-900/60 to-indigo-950/30 border-purple-500/20">
+        <div>
+          <span class="text-xs font-semibold text-purple-400 uppercase tracking-wider flex items-center gap-1.5 mb-1">
+            <i class="fa-solid fa-circle text-[8px] animate-pulse"></i> Model Performance Analysis (matplotlib)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Accuracy Rate Dashboard</h2>
+          <p class="text-sm text-gray-400 max-w-3xl mt-1">
+            Comprehensive accuracy visualization across all trained models — R² regression fit, tier-wise performance, feature correlations, and attendance-to-GPA trend accuracy. Generated via <strong class="text-purple-300">Python matplotlib</strong> and complemented with interactive Chart.js views.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="badge badge-pill text-xs"><i class="fa-solid fa-chart-line mr-1"></i> matplotlib 3.11</span>
+        </div>
+      </div>
+
+      <!-- KPI Accuracy Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card stat-card flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">OLS Regression R²</p>
+            <h3 id="acc-kpi-r2" class="text-2xl font-bold text-emerald-400 mt-1">97.25%</h3>
+            <span class="text-xs text-emerald-300 font-medium inline-block mt-0.5"><i class="fa-solid fa-check mr-1"></i>Exceeds 90% Threshold</span>
+          </div>
+          <div class="stat-icon bg-emerald-500/15 text-emerald-400">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">Classifier Accuracy</p>
+            <h3 id="acc-kpi-clf" class="text-2xl font-bold text-indigo-400 mt-1">96.50%</h3>
+            <span class="text-xs text-indigo-300 font-medium inline-block mt-0.5"><i class="fa-solid fa-shield-check mr-1"></i>RF Risk Classifier</span>
+          </div>
+          <div class="stat-icon bg-indigo-500/15 text-indigo-400">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">Attn→GPA Correlation</p>
+            <h3 id="acc-kpi-corr" class="text-2xl font-bold text-cyan-400 mt-1">r = 0.9492</h3>
+            <span class="text-xs text-cyan-300 font-medium inline-block mt-0.5"><i class="fa-solid fa-link mr-1"></i>Strong Positive</span>
+          </div>
+          <div class="stat-icon bg-cyan-500/15 text-cyan-400">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-gray-400 uppercase tracking-wider">Model MAE</p>
+            <h3 id="acc-kpi-mae" class="text-2xl font-bold text-amber-400 mt-1">0.0864</h3>
+            <span class="text-xs text-amber-300 font-medium inline-block mt-0.5"><i class="fa-solid fa-crosshairs mr-1"></i>GPA Points Error</span>
+          </div>
+          <div class="stat-icon bg-amber-500/15 text-amber-400">
+            <i class="fa-solid fa-gauge-high"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matplotlib Generated Chart (Full Width) -->
+      <div class="glass-card">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-image text-purple-400"></i> Matplotlib Accuracy Dashboard (Python-Generated)
+            </h3>
+            <p class="text-xs text-gray-400">Static high-resolution 200 DPI visualization rendered via <code class="text-purple-300">matplotlib.pyplot</code></p>
+          </div>
+          <span class="badge badge-pill text-xs"><i class="fa-brands fa-python mr-1"></i> plot_accuracy.py</span>
+        </div>
+        <div class="accuracy-chart-wrapper">
+          <img id="matplotlib-chart" src="accuracy_rate_chart.png" alt="Matplotlib Accuracy Rate Dashboard" class="accuracy-chart-img" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Interactive Chart.js Accuracy Views (2 Columns) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Model Accuracy Comparison (Bar Chart) -->
+        <div class="glass-card">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-white">Model Accuracy Comparison</h3>
+              <p class="text-xs text-gray-400">R² score / classification accuracy across all trained models</p>
+            </div>
+            <span class="badge badge-pill text-xs">Interactive</span>
+          </div>
+          <div class="h-72 relative">
+            <canvas id="accuracyBarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Feature Correlation Strength (Horizontal Bar) -->
+        <div class="glass-card">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-white">Feature Correlation Strength</h3>
+              <p class="text-xs text-gray-400">Absolute Pearson |r| as predictive accuracy percentage</p>
+            </div>
+            <span class="badge badge-pill text-xs">Interactive</span>
+          </div>
+          <div class="h-72 relative">
+            <canvas id="correlationBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accuracy Breakdown Table -->
+      <div class="glass-card">
+        <div class="mb-4">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-table-list text-indigo-400"></i> Accuracy Metrics Summary Table
+          </h3>
+          <p class="text-xs text-gray-400">Detailed breakdown of all model accuracy rates and error margins</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="custom-table text-xs">
+            <thead>
+              <tr>
+                <th>Model / Metric</th>
+                <th>Type</th>
+                <th>Accuracy / R²</th>
+                <th>MAE</th>
+                <th>RMSE</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="accuracyTableBody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: RESEARCH METHODOLOGY & REPORT -->
     <!-- ========================================== -->
     <section id="tab-methodology" class="hidden space-y-6">
       <div class="glass-card space-y-6">

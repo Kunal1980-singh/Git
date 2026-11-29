@@ -270,3 +270,72 @@ input[type="range"]::-webkit-slider-thumb:hover {
     padding: 1rem;
   }
 }
+
+/* ═══════════════════════════════════════════════ */
+/* Accuracy Rate Tab — Matplotlib Chart Styles    */
+/* ═══════════════════════════════════════════════ */
+
+.accuracy-chart-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: #F8FAFC;
+  cursor: zoom-in;
+  transition: box-shadow 0.3s ease;
+}
+
+.accuracy-chart-wrapper:hover {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+}
+
+.accuracy-chart-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accuracy-chart-wrapper:hover .accuracy-chart-img {
+  transform: scale(1.015);
+}
+
+/* Fullscreen overlay for chart zoom */
+.accuracy-chart-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  animation: fadeIn 0.25s ease forwards;
+}
+
+.accuracy-chart-fullscreen img {
+  max-width: 95vw;
+  max-height: 92vh;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Stat card top-bar color variants for accuracy tab */
+#tab-accuracy .stat-card:nth-child(1)::before {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+#tab-accuracy .stat-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+}
+
+#tab-accuracy .stat-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #06b6d4, #22d3ee);
+}
+
+#tab-accuracy .stat-card:nth-child(4)::before {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
